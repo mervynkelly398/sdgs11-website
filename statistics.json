@@ -1,0 +1,29 @@
+{
+  "ageGroups": [
+    { "label": "10代", "value": 12 },
+    { "label": "20代", "value": 38 },
+    { "label": "30代", "value": 16 },
+    { "label": "40代", "value": 10 },
+    { "label": "50代以上", "value": 8 }
+  ],
+  "satisfaction": [
+    { "label": "とても満足", "value": 20 },
+    { "label": "やや満足", "value": 40 },
+    { "label": "普通", "value": 25 },
+    { "label": "やや不満", "value": 10 },
+    { "label": "不満", "value": 5 }
+  ],
+  "concerns": [
+    { "label": "災害時の避難", "value": 35 },
+    { "label": "夜道の安全", "value": 28 },
+    { "label": "交通の便利さ", "value": 22 },
+    { "label": "公園や緑地の少なさ", "value": 18 },
+    { "label": "外国語情報の不足", "value": 15 }
+  ],
+  "preparedness": [
+    { "label": "避難所を知っている", "value": 32 },
+    { "label": "避難所を知らない", "value": 52 },
+    { "label": "防災グッズを準備している", "value": 29 },
+    { "label": "準備していない", "value": 55 }
+  ]
+}
