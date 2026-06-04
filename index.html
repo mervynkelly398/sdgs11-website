@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>理想の街への第一歩</title>
+    <meta
+      name="description"
+      content="SDGs 11をテーマに、安全で住み続けられる街づくりと近くの避難所を探す学習用サイトです。"
+    />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://tile.openstreetmap.org" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIINfQ3v2FmpMJwB3dZSRH9Y7eA5U9k4yDg="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" data-route="home" aria-label="ホームへ移動">
+        <span class="brand-mark">11</span>
+        <span>
+          <strong>理想の街への第一歩</strong>
+          <small>住み続けられるまちづくりを</small>
+        </span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="site-nav" class="site-nav">
+        <a href="#home" data-route="home">ホーム</a>
+        <a href="#sdgs" data-route="sdgs">SDGs 11とは</a>
+        <a href="#interviews" data-route="interviews">インタビュー</a>
+        <a href="#statistics" data-route="statistics">統計データ</a>
+        <a href="#ideal-city" data-route="ideal-city">理想の街</a>
+        <a href="#shelters" data-route="shelters">近くの避難所を探す</a>
+        <a href="#guide" data-route="guide">防災ガイド</a>
+        <a href="#contact" data-route="contact">お問い合わせ</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="page page-home is-active">
+        <div class="hero-visual" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="mountain mountain-a"></div>
+          <div class="mountain mountain-b"></div>
+          <div class="city-line">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="route-line"></div>
+          <div class="shelter-pin">避</div>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow">SDGs 11</p>
+          <h1>住み続けられるまちづくりを</h1>
+          <p class="subtitle">理想の街への第一歩</p>
+          <p>
+            私たちの暮らす地域を、もっと安全で、もっと住みやすく、もっと持続可能な場所にするために。
+            このサイトでは、インタビュー、統計データ、防災情報を通じて、理想の街づくりについて考えます。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#interviews" data-route="interviews">インタビューを見る</a>
+            <a class="button accent" href="#shelters" data-route="shelters">近くの避難所を探す</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="sdgs" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">目標11</p>
+          <h2>SDGs 11とは</h2>
+          <p>すべての人が安全で住みやすく、持続可能な都市や地域で暮らせることを目指す目標です。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="icon-badge">安</span>
+            <h3>安全性</h3>
+            <p>災害や事故に強く、安心して生活できる街を目指します。</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon-badge blue">包</span>
+            <h3>包容性</h3>
+            <p>高齢者、子ども、外国人、障がい者など、誰もが暮らしやすい街を目指します。</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon-badge yellow">続</span>
+            <h3>持続可能性</h3>
+            <p>環境に配慮し、将来も住み続けられる街を目指します。</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon-badge coral">防</span>
+            <h3>防災</h3>
+            <p>地震、台風、洪水などに備え、地域全体で命を守る仕組みを考えます。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="interviews" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">声を集める</p>
+          <h2>インタビュー</h2>
+          <p>地域住民、学生、専門家の意見から、理想の街づくりに必要な視点を考えます。</p>
+        </div>
+        <div class="interview-grid">
+          <article class="interview-card">
+            <div>
+              <h3>学生A</h3>
+              <p class="role">大学生</p>
+            </div>
+            <p class="question">あなたにとって理想の街とは何ですか？</p>
+            <p>交通が便利で、夜でも安全に歩ける街です。また、外国人にも分かりやすい案内があると安心できます。</p>
+            <div class="tags"><span>安全</span><span>交通</span><span>多文化共生</span></div>
+          </article>
+          <article class="interview-card">
+            <div>
+              <h3>地域住民B</h3>
+              <p class="role">地域住民</p>
+            </div>
+            <p class="question">今の地域で改善してほしいことは何ですか？</p>
+            <p>災害時にどこへ避難すればよいか分かりにくいことです。避難所の場所をもっと簡単に調べられる仕組みが必要だと思います。</p>
+            <div class="tags"><span>防災</span><span>避難所</span><span>情報</span></div>
+          </article>
+          <article class="interview-card">
+            <div>
+              <h3>専門家C</h3>
+              <p class="role">まちづくり関係者</p>
+            </div>
+            <p class="question">持続可能な街に必要なものは何ですか？</p>
+            <p>交通、福祉、防災、環境のバランスが大切です。特に、住民が情報を共有し、地域活動に参加できる仕組みが重要です。</p>
+            <div class="tags"><span>持続可能性</span><span>地域参加</span><span>防災</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="statistics" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">アンケート結果</p>
+          <h2>統計データ</h2>
+          <p>地域の不安や防災意識を、グラフで分かりやすく表示します。</p>
+        </div>
+        <div id="statistics-grid" class="statistics-grid"></div>
+      </section>
+
+      <section id="ideal-city" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">クリックして確認</p>
+          <h2>理想の街</h2>
+          <p>街を支える要素を選ぶと、それぞれの役割を確認できます。</p>
+        </div>
+        <div class="city-layout">
+          <div class="city-map" aria-label="理想の街の要素">
+            <button class="city-node school is-selected" data-city-title="学校" data-city-text="地域の学びと交流の場です。子どもだけでなく、住民同士がつながる拠点にもなります。">学校</button>
+            <button class="city-node hospital" data-city-title="病院" data-city-text="安心して暮らすための医療サービスです。災害時の救護体制にも関わります。">病院</button>
+            <button class="city-node park" data-city-title="公園" data-city-text="自然環境と住民の休憩場所です。暑さ対策や交流の場としても大切です。">公園</button>
+            <button class="city-node station" data-city-title="バス停・駅" data-city-text="環境にやさしい公共交通です。誰もが移動しやすい街を支えます。">交通</button>
+            <button class="city-node solar" data-city-title="太陽光発電" data-city-text="再生可能エネルギーを利用し、環境負荷を減らす仕組みです。">太陽光</button>
+            <button class="city-node shelter" data-city-title="避難所" data-city-text="災害時に命を守るための場所です。普段から位置と行き方を知っておくことが重要です。">避難所</button>
+          </div>
+          <aside class="city-detail" aria-live="polite">
+            <h3 id="city-detail-title">学校</h3>
+            <p id="city-detail-text">地域の学びと交流の場です。子どもだけでなく、住民同士がつながる拠点にもなります。</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="shelters" class="page page-shelters">
+        <div class="section-heading shelter-heading">
+          <p class="eyebrow">中心機能</p>
+          <h2>現在地から近くの避難所を探す</h2>
+          <p>
+            現在地を取得すると、近くにある避難所を地図と一覧で確認できます。
+            災害時に慌てないために、普段から自分の周辺の避難場所を確認しておきましょう。
+          </p>
+        </div>
+
+        <div class="notice" role="note">
+          このページの避難所情報は学習用のサンプルです。実際の災害時には、自治体や公的機関が発表する最新情報を必ず確認してください。
+        </div>
+
+        <section class="finder-shell" aria-label="避難所検索ツール">
+          <aside class="finder-panel">
+            <div class="status-box">
+              <p class="panel-label">現在の状態</p>
+              <h3 id="location-status">京都市左京区周辺を表示中</h3>
+              <p id="location-message">現在地を取得すると、距離順に避難所を並べ替えます。</p>
+            </div>
+
+            <button id="locate-button" class="button primary wide" type="button">現在地を取得する</button>
+            <p id="geo-error" class="error-message" role="alert" aria-live="polite"></p>
+
+            <div class="control-group">
+              <label for="distance-filter">表示範囲</label>
+              <select id="distance-filter">
+                <option value="1">1km以内</option>
+                <option value="3" selected>3km以内</option>
+                <option value="5">5km以内</option>
+                <option value="all">すべて表示</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <span>対応災害</span>
+              <div class="chip-row" id="disaster-filters">
+                <button class="chip is-selected" type="button" data-disaster="すべて">すべて</button>
+                <button class="chip" type="button" data-disaster="地震">地震</button>
+                <button class="chip" type="button" data-disaster="洪水">洪水</button>
+                <button class="chip" type="button" data-disaster="台風">台風</button>
+                <button class="chip" type="button" data-disaster="火災">火災</button>
+              </div>
+            </div>
+
+            <div class="nearest-box">
+              <p class="panel-label">最寄りの候補</p>
+              <h3 id="nearest-name">読み込み中</h3>
+              <p id="nearest-distance">避難所データを確認しています。</p>
+            </div>
+          </aside>
+
+          <div class="map-column">
+            <div id="shelter-map" class="shelter-map" aria-label="避難所の地図"></div>
+            <div class="map-tools">
+              <span id="result-count">0件表示中</span>
+              <span>近い順で表示</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="shelter-results" aria-labelledby="shelter-list-title">
+          <div class="results-heading">
+            <div>
+              <p class="eyebrow">一覧から選ぶ</p>
+              <h3 id="shelter-list-title">近くの避難所</h3>
+            </div>
+            <p id="selected-summary">避難所を選ぶと、詳細と経路ボタンを確認できます。</p>
+          </div>
+          <div id="shelter-list" class="shelter-list"></div>
+        </section>
+      </section>
+
+      <section id="guide" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">基本行動</p>
+          <h2>防災ガイド</h2>
+          <p>災害ごとの行動を、すぐ確認できるようにまとめました。</p>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card"><h3>地震</h3><ul><li>机の下に隠れる</li><li>揺れが収まってから避難する</li><li>ガラスや倒れやすい家具から離れる</li></ul></article>
+          <article class="guide-card"><h3>台風</h3><ul><li>事前に天気予報を確認する</li><li>外出を控える</li><li>窓やベランダの物を固定する</li></ul></article>
+          <article class="guide-card"><h3>洪水</h3><ul><li>川や低い土地に近づかない</li><li>早めに高い場所へ避難する</li><li>避難情報を確認する</li></ul></article>
+          <article class="guide-card"><h3>火災</h3><ul><li>煙を吸わないように低い姿勢で移動する</li><li>エレベーターを使わない</li><li>すぐに119番へ通報する</li></ul></article>
+        </div>
+      </section>
+
+      <section id="contact" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">ご意見</p>
+          <h2>お問い合わせ</h2>
+          <p>サイトや街づくりに関する意見を送信できます。</p>
+        </div>
+        <form id="contact-form" class="contact-form" novalidate>
+          <label>名前<input id="name" name="name" type="text" autocomplete="name" /></label>
+          <label>メールアドレス<input id="email" name="email" type="email" autocomplete="email" /></label>
+          <label>メッセージ<textarea id="message" name="message" rows="6"></textarea></label>
+          <button class="button primary" type="submit">送信する</button>
+          <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>理想の街への第一歩｜SDGs 11 学習プロジェクト</p>
+    </footer>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
