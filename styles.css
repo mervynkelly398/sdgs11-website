@@ -623,6 +623,10 @@ textarea {
   gap: 8px;
 }
 
+.control-group-wide {
+  grid-column: 1 / -1;
+}
+
 .control-group label,
 .control-group > span {
   font-weight: 900;
@@ -690,6 +694,11 @@ textarea {
   background: #dfece4;
   outline: 0;
   touch-action: pan-x pan-y;
+}
+
+.shelter-map.leaflet-container {
+  height: 560px;
+  min-height: 560px;
 }
 
 .leaflet-pane,
@@ -802,6 +811,10 @@ textarea {
   transform: rotate(45deg);
 }
 
+.shelter-map-marker.is-shelter span {
+  background: var(--sky);
+}
+
 .map-tools {
   display: flex;
   justify-content: space-between;
@@ -863,6 +876,27 @@ textarea {
   color: var(--muted);
 }
 
+.shelter-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.shelter-badges span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #e7f5ec;
+  color: #176239;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.shelter-badges span:nth-child(2) {
+  background: #e4f0f7;
+  color: #246f92;
+}
+
 .shelter-meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -879,6 +913,35 @@ textarea {
   display: block;
   color: var(--muted);
   font-weight: 800;
+}
+
+.disaster-label {
+  font-weight: 900;
+}
+
+.data-source-section {
+  margin-top: 30px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(28, 55, 43, 0.07);
+}
+
+.data-source-section h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.data-source-section p {
+  color: var(--muted);
+}
+
+.data-source-section a {
+  color: #176239;
+  font-weight: 900;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .empty-state {
@@ -1048,5 +1111,11 @@ textarea {
 
   .shelter-map {
     height: 430px;
+    min-height: 430px;
+  }
+
+  .shelter-map.leaflet-container {
+    height: 430px;
+    min-height: 430px;
   }
 }

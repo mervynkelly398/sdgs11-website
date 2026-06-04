@@ -180,14 +180,14 @@
         </div>
 
         <div class="notice" role="note">
-          このページの避難所情報は学習用のサンプルです。実際の災害時には、自治体や公的機関が発表する最新情報を必ず確認してください。
+          このページでは、国土地理院が公開している「指定緊急避難場所・指定避難所データ」をもとに作成した情報を使用しています。データは最新でない場合や、自治体の希望により未掲載の施設がある場合があります。実際の災害時には、必ず各自治体や公的機関が発表する最新情報を確認してください。
         </div>
 
         <section class="finder-shell" aria-label="避難所検索ツール">
           <aside class="finder-panel">
             <div class="status-box">
               <p class="panel-label">現在の状態</p>
-              <h3 id="location-status">京都市左京区周辺を表示中</h3>
+              <h3 id="location-status">関西全体を表示中</h3>
               <p id="location-message">現在地を取得すると、距離順に避難所を並べ替えます。</p>
             </div>
 
@@ -195,23 +195,47 @@
             <p id="geo-error" class="error-message" role="alert" aria-live="polite"></p>
 
             <div class="control-group">
-              <label for="distance-filter">表示範囲</label>
-              <select id="distance-filter">
-                <option value="1">1km以内</option>
-                <option value="3" selected>3km以内</option>
-                <option value="5">5km以内</option>
+              <label for="city-filter">都市を選択</label>
+              <select id="city-filter">
                 <option value="all">すべて表示</option>
+                <option value="京都市">京都市</option>
+                <option value="大阪市">大阪市</option>
+                <option value="神戸市">神戸市</option>
               </select>
             </div>
 
             <div class="control-group">
+              <label for="type-filter">施設の種類</label>
+              <select id="type-filter">
+                <option value="all">すべて表示</option>
+                <option value="指定緊急避難場所">指定緊急避難場所</option>
+                <option value="指定避難所">指定避難所</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="distance-filter">表示範囲</label>
+              <select id="distance-filter">
+                <option value="1">1km以内</option>
+                <option value="3">3km以内</option>
+                <option value="5">5km以内</option>
+                <option value="all" selected>すべて表示</option>
+              </select>
+            </div>
+
+            <div class="control-group control-group-wide">
               <span>対応災害</span>
               <div class="chip-row" id="disaster-filters">
                 <button class="chip is-selected" type="button" data-disaster="すべて">すべて</button>
-                <button class="chip" type="button" data-disaster="地震">地震</button>
                 <button class="chip" type="button" data-disaster="洪水">洪水</button>
-                <button class="chip" type="button" data-disaster="台風">台風</button>
-                <button class="chip" type="button" data-disaster="火災">火災</button>
+                <button class="chip" type="button" data-disaster="崖崩れ、土石流及び地滑り">崖崩れ、土石流及び地滑り</button>
+                <button class="chip" type="button" data-disaster="高潮">高潮</button>
+                <button class="chip" type="button" data-disaster="地震">地震</button>
+                <button class="chip" type="button" data-disaster="津波">津波</button>
+                <button class="chip" type="button" data-disaster="大規模な火事">大規模な火事</button>
+                <button class="chip" type="button" data-disaster="内水氾濫">内水氾濫</button>
+                <button class="chip" type="button" data-disaster="火山現象">火山現象</button>
+                <button class="chip" type="button" data-disaster="指定避難所">指定避難所</button>
               </div>
             </div>
 
@@ -240,6 +264,22 @@
             <p id="selected-summary">避難所を選ぶと、詳細と経路ボタンを確認できます。</p>
           </div>
           <div id="shelter-list" class="shelter-list"></div>
+        </section>
+
+        <section class="data-source-section" aria-labelledby="data-source-title">
+          <p class="eyebrow">公式データ</p>
+          <h3 id="data-source-title">データ出典</h3>
+          <p>
+            本ページでは、国土地理院が公開している「指定緊急避難場所・指定避難所データ」をもとに、京都市・大阪市・神戸市の避難場所・避難所情報を表示しています。
+          </p>
+          <p>
+            <a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="_blank" rel="noopener noreferrer">
+              国土地理院「指定緊急避難場所・指定避難所データ」
+            </a>
+          </p>
+          <p>
+            データは最新でない場合や、自治体の希望により未掲載の施設がある場合があります。実際の災害時には、必ず各自治体や公的機関が発表する最新情報を確認してください。
+          </p>
         </section>
       </section>
 

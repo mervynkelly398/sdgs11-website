@@ -1,0 +1,26 @@
+{
+  "name": "sdgs11-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 4174",
+    "build": "next build",
+    "start": "next start -p 4174",
+    "convert:shelters": "node scripts/convert-gsi-shelters.ts",
+    "serve:static": "python3 -m http.server 4174"
+  },
+  "dependencies": {
+    "@types/node": "^25.9.1",
+    "@types/react": "^19.2.16",
+    "@types/react-dom": "^19.2.3",
+    "leaflet": "^1.9.4",
+    "next": "^16.2.7",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.21"
+  }
+}

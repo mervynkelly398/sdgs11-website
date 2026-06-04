@@ -1,9 +1,12 @@
-const DEFAULT_POSITION = { lat: 35.0289, lng: 135.7816 };
+const DEFAULT_POSITION = { lat: 34.85, lng: 135.55 };
+const DEFAULT_ZOOM = 9;
 
 const state = {
   shelters: [],
   userPosition: null,
-  activeDistance: "3",
+  activeCity: "all",
+  activeType: "all",
+  activeDistance: "all",
   activeDisaster: "すべて",
   selectedShelterId: null,
   map: null,
@@ -44,6 +47,8 @@ function cacheElements() {
   elements.pages = document.querySelectorAll(".page");
   elements.statisticsGrid = document.querySelector("#statistics-grid");
   elements.locateButton = document.querySelector("#locate-button");
+  elements.cityFilter = document.querySelector("#city-filter");
+  elements.typeFilter = document.querySelector("#type-filter");
   elements.distanceFilter = document.querySelector("#distance-filter");
   elements.disasterFilters = document.querySelector("#disaster-filters");
   elements.geoError = document.querySelector("#geo-error");
@@ -194,6 +199,16 @@ function renderDonutChart(title, rows) {
 function setupShelterControls() {
   elements.locateButton.addEventListener("click", requestCurrentPosition);
 
+  elements.cityFilter.addEventListener("change", (event) => {
+    state.activeCity = event.target.value;
+    renderShelters();
+  });
+
+  elements.typeFilter.addEventListener("change", (event) => {
+    state.activeType = event.target.value;
+    renderShelters();
+  });
+
   elements.distanceFilter.addEventListener("change", (event) => {
     state.activeDistance = event.target.value;
     renderShelters();
@@ -229,7 +244,7 @@ function initializeMap() {
 
   state.map = L.map("shelter-map", {
     center: [DEFAULT_POSITION.lat, DEFAULT_POSITION.lng],
-    zoom: 14,
+    zoom: DEFAULT_ZOOM,
     scrollWheelZoom: true
   });
 
@@ -346,14 +361,24 @@ function getVisibleShelters() {
   const origin = state.userPosition ?? DEFAULT_POSITION;
   const maxDistance = state.activeDistance === "all" ? Infinity : Number(state.activeDistance);
 
-  return state.shelters
+  const filteredShelters = state.shelters
     .map((shelter) => ({
       ...shelter,
       distance: calculateDistance(origin.lat, origin.lng, shelter.lat, shelter.lng)
     }))
+    .filter((shelter) => state.activeCity === "all" || shelter.city === state.activeCity)
+    .filter((shelter) => state.activeType === "all" || shelter.type === state.activeType)
     .filter((shelter) => shelter.distance <= maxDistance)
-    .filter((shelter) => state.activeDisaster === "すべて" || shelter.disasterTypes.includes(state.activeDisaster))
-    .sort((a, b) => a.distance - b.distance);
+    .filter((shelter) => state.activeDisaster === "すべて" || shelter.disasterTypes.includes(state.activeDisaster));
+
+  if (state.userPosition) {
+    return filteredShelters.sort((a, b) => a.distance - b.distance);
+  }
+
+  return filteredShelters.sort((a, b) => {
+    if (a.city !== b.city) return a.city.localeCompare(b.city, "ja");
+    return a.name.localeCompare(b.name, "ja");
+  });
 }
 
 function renderShelterList(shelters) {
@@ -368,13 +393,18 @@ function renderShelterList(shelters) {
     return `
       <article class="shelter-card${selectedClass}" data-shelter-id="${shelter.id}" tabindex="0">
         <div>
+          <div class="shelter-badges">
+            <span>${shelter.city}</span>
+            <span>${shelter.type}</span>
+          </div>
           <h3>${shelter.name}</h3>
           <p>${shelter.address}</p>
         </div>
         <div class="shelter-meta">
           <span class="meta-box"><small>${originLabel}</small><strong>${formatDistance(shelter.distance)}</strong></span>
-          <span class="meta-box"><small>収容人数</small><strong>${shelter.capacity}人</strong></span>
+          <span class="meta-box"><small>データ源</small><strong>GSI</strong></span>
         </div>
+        <p class="disaster-label">対応災害</p>
         <div class="disaster-tags">${shelter.disasterTypes.map((type) => `<span>${type}</span>`).join("")}</div>
         <button class="button route" type="button" data-route-button="${shelter.id}">経路を確認する</button>
       </article>
@@ -384,7 +414,7 @@ function renderShelterList(shelters) {
   elements.shelterList.querySelectorAll(".shelter-card").forEach((card) => {
     card.addEventListener("click", (event) => {
       const routeButton = event.target.closest("[data-route-button]");
-      const shelter = shelters.find((item) => item.id === Number(card.dataset.shelterId));
+      const shelter = shelters.find((item) => item.id === card.dataset.shelterId);
       if (!shelter) return;
 
       if (routeButton) {
@@ -398,7 +428,7 @@ function renderShelterList(shelters) {
     card.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        selectShelter(Number(card.dataset.shelterId));
+        selectShelter(card.dataset.shelterId);
       }
     });
   });
@@ -409,13 +439,6 @@ function updateMapMarkers(shelters) {
 
   const visibleIds = new Set(shelters.map((shelter) => shelter.id));
   const originLabel = getOriginLabel();
-  const shelterIcon = L.divIcon({
-    className: "shelter-map-marker",
-    html: "<span><b>避</b></span>",
-    iconSize: [34, 34],
-    iconAnchor: [17, 34],
-    popupAnchor: [0, -31]
-  });
 
   state.markers.forEach((marker, id) => {
     if (!visibleIds.has(id)) {
@@ -427,10 +450,11 @@ function updateMapMarkers(shelters) {
   shelters.forEach((shelter) => {
     const popup = `
       <div class="map-popup">
+        <p><strong>${shelter.city}</strong>｜${shelter.type}</p>
         <h3>${shelter.name}</h3>
         <p>${shelter.address}</p>
         <p>${originLabel} ${formatDistance(shelter.distance)}</p>
-        <p>収容人数 ${shelter.capacity}人</p>
+        <p>対応災害：${shelter.disasterTypes.join("・")}</p>
       </div>
     `;
 
@@ -439,9 +463,20 @@ function updateMapMarkers(shelters) {
       return;
     }
 
-    const marker = L.marker([shelter.lat, shelter.lng], { icon: shelterIcon }).addTo(state.map).bindPopup(popup);
+    const marker = L.marker([shelter.lat, shelter.lng], { icon: getShelterIcon(shelter.type) }).addTo(state.map).bindPopup(popup);
     marker.on("click", () => selectShelter(shelter.id));
     state.markers.set(shelter.id, marker);
+  });
+}
+
+function getShelterIcon(type) {
+  const isEmergencyPlace = type === "指定緊急避難場所";
+  return L.divIcon({
+    className: `shelter-map-marker ${isEmergencyPlace ? "is-emergency-place" : "is-shelter"}`,
+    html: `<span><b>${isEmergencyPlace ? "緊" : "所"}</b></span>`,
+    iconSize: [34, 34],
+    iconAnchor: [17, 34],
+    popupAnchor: [0, -31]
   });
 }
 
@@ -480,12 +515,19 @@ function selectShelter(id) {
 }
 
 function openRoute(shelter) {
-  const origin = state.userPosition ?? DEFAULT_POSITION;
-  const url = new URL("https://www.google.com/maps/dir/");
+  const url = state.userPosition
+    ? new URL("https://www.google.com/maps/dir/")
+    : new URL("https://www.google.com/maps/search/");
   url.searchParams.set("api", "1");
-  url.searchParams.set("origin", `${origin.lat},${origin.lng}`);
-  url.searchParams.set("destination", `${shelter.lat},${shelter.lng}`);
-  url.searchParams.set("travelmode", "walking");
+
+  if (state.userPosition) {
+    url.searchParams.set("origin", `${state.userPosition.lat},${state.userPosition.lng}`);
+    url.searchParams.set("destination", `${shelter.lat},${shelter.lng}`);
+    url.searchParams.set("travelmode", "walking");
+  } else {
+    url.searchParams.set("query", `${shelter.lat},${shelter.lng}`);
+  }
+
   window.open(url.toString(), "_blank", "noopener,noreferrer");
 }
 
