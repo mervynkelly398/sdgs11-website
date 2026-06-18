@@ -1,6 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
 import ContactForm from "../components/ContactForm";
+import HomeFeatureLinks from "../components/home/HomeFeatureLinks";
+import HomeHero from "../components/home/HomeHero";
+import HomeStats from "../components/home/HomeStats";
 import {
   ArrowRightIcon,
   ChartIcon,
@@ -15,6 +17,7 @@ import {
   WavesIcon,
   WindIcon
 } from "../components/Icons";
+import shelters from "../data/shelters.json";
 import statistics from "../data/statistics.json";
 
 type Row = {
@@ -433,41 +436,14 @@ function DisasterGuideCard({ card }: { card: (typeof guideCards)[number] }) {
 export default function HomePage() {
   return (
     <main>
-      <section id="home" className="page-home">
-        <div className="hero-content">
-          <p className="eyebrow">SDGs 11</p>
-          <h1>住み続けられるまちづくりを</h1>
-          <p className="subtitle">理想の街への第一歩</p>
-          <p>
-            私たちの暮らす地域を、もっと安全で、もっと住みやすく、もっと持続可能な場所にするために。
-            このサイトでは、インタビュー、統計データ、防災情報を通じて、理想の街づくりについて考えます。
-          </p>
-          <div className="hero-actions">
-            <a className="button primary" href="#interviews">
-              インタビューを見る
-              <ArrowRightIcon className="button-icon" />
-            </a>
-            <Link className="button accent" href="/shelters">
-              <MapPinIcon className="button-icon" />
-              近くの避難所を探す
-            </Link>
-          </div>
-        </div>
-        <div className="hero-visual" aria-hidden="true">
-          <div className="sun" />
-          <div className="mountain mountain-a" />
-          <div className="mountain mountain-b" />
-          <div className="city-line">
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="route-line" />
-          <div className="shelter-pin">避</div>
-        </div>
-      </section>
+      <HomeHero />
+      <HomeFeatureLinks />
+      <HomeStats
+        respondentTotal={respondentTotal}
+        shelterCount={shelters.length}
+        cityElementCount={idealCityCards.length}
+        guideCount={guideCards.length}
+      />
 
       <section id="sdgs" className="page-section section-alt">
         <SectionHeading

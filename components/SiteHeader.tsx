@@ -11,9 +11,8 @@ const navItems = [
   { href: "/#interviews", label: "インタビュー", sectionId: "interviews" },
   { href: "/#statistics", label: "統計データ", sectionId: "statistics" },
   { href: "/#ideal-city", label: "理想の街", sectionId: "ideal-city" },
-  { href: "/shelters", label: "近くの避難所を探す", sectionId: "shelters", cta: true },
   { href: "/#guide", label: "防災ガイド", sectionId: "guide" },
-  { href: "/#contact", label: "お問い合わせ", sectionId: "contact" }
+  { href: "/shelters", label: "近くの避難所を探す", sectionId: "shelters", cta: true }
 ];
 
 export default function SiteHeader() {

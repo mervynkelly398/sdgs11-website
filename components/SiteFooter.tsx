@@ -3,9 +3,12 @@ import Link from "next/link";
 const footerLinks = [
   { href: "/", label: "ホーム" },
   { href: "/#sdgs", label: "SDGs 11とは" },
+  { href: "/#interviews", label: "インタビュー" },
   { href: "/#statistics", label: "統計データ" },
+  { href: "/#ideal-city", label: "理想の街" },
   { href: "/shelters", label: "近くの避難所を探す" },
-  { href: "/#guide", label: "防災ガイド" }
+  { href: "/#guide", label: "防災ガイド" },
+  { href: "/#contact", label: "お問い合わせ" }
 ];
 
 export default function SiteFooter() {
