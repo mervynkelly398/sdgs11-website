@@ -410,25 +410,27 @@ svg {
   padding: 13px 20px;
 }
 
-.hero-primary-button {
+.button.hero-primary-button {
   background: var(--home-green-900);
   color: #ffffff;
   box-shadow: 0 14px 24px rgba(23, 61, 45, 0.18);
 }
 
-.hero-primary-button:hover {
+.button.hero-primary-button:hover {
   background: var(--home-green-800);
 }
 
-.hero-secondary-button {
-  border-color: rgba(23, 61, 45, 0.18);
-  background: rgba(255, 255, 255, 0.72);
+.button.hero-secondary-button {
+  border-color: rgba(23, 61, 45, 0.34);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--home-green-900);
+  box-shadow: 0 10px 22px rgba(23, 61, 45, 0.08);
 }
 
-.hero-secondary-button:hover {
-  border-color: rgba(23, 61, 45, 0.22);
-  background: var(--home-green-50);
+.button.hero-secondary-button:hover {
+  border-color: rgba(23, 61, 45, 0.48);
+  background: var(--home-green-100);
+  color: var(--home-green-950);
 }
 
 .home-gateway {
