@@ -1,16 +1,16 @@
 type HomeStatsProps = {
   respondentTotal: number;
   shelterCount: number;
-  cityElementCount: number;
-  guideCount: number;
+  cityCount: number;
+  shelterUnknownPercent: number;
 };
 
-export default function HomeStats({ respondentTotal, shelterCount, cityElementCount, guideCount }: HomeStatsProps) {
+export default function HomeStats({ respondentTotal, shelterCount, cityCount, shelterUnknownPercent }: HomeStatsProps) {
   const stats = [
     { value: respondentTotal, unit: "人", label: "アンケート回答" },
     { value: shelterCount, unit: "件", label: "避難所データ" },
-    { value: cityElementCount, unit: "項目", label: "街の要素" },
-    { value: guideCount, unit: "種類", label: "防災ガイド" }
+    { value: cityCount, unit: "都市", label: "対象エリア" },
+    { value: shelterUnknownPercent, unit: "%", label: "避難所を知らない回答者" }
   ];
 
   return (

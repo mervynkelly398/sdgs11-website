@@ -6,11 +6,9 @@ import { useEffect, useMemo, useState } from "react";
 import { MapPinIcon } from "./Icons";
 
 const navItems = [
-  { href: "/", label: "ホーム", sectionId: "home" },
-  { href: "/#sdgs", label: "SDGs 11とは", sectionId: "sdgs" },
-  { href: "/#interviews", label: "インタビュー", sectionId: "interviews" },
-  { href: "/#statistics", label: "統計データ", sectionId: "statistics" },
-  { href: "/#ideal-city", label: "理想の街", sectionId: "ideal-city" },
+  { href: "/#sdgs", label: "プロジェクト", sectionId: "sdgs" },
+  { href: "/#interviews", label: "聞き取り", sectionId: "interviews" },
+  { href: "/#statistics", label: "調査データ", sectionId: "statistics" },
   { href: "/#guide", label: "防災ガイド", sectionId: "guide" },
   { href: "/shelters", label: "近くの避難所を探す", sectionId: "shelters", cta: true }
 ];
@@ -18,13 +16,13 @@ const navItems = [
 export default function SiteHeader() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState(pathname === "/shelters" ? "shelters" : "home");
+  const [activeSection, setActiveSection] = useState(pathname === "/shelters" ? "shelters" : "sdgs");
 
   const homeSectionIds = useMemo(() => navItems.filter((item) => item.href.startsWith("/#") || item.href === "/").map((item) => item.sectionId), []);
 
   useEffect(() => {
     setIsOpen(false);
-    setActiveSection(pathname === "/shelters" ? "shelters" : "home");
+    setActiveSection(pathname === "/shelters" ? "shelters" : "sdgs");
   }, [pathname]);
 
   useEffect(() => {
@@ -64,7 +62,7 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <Link className="brand" href="/" aria-label="ホームへ移動" onClick={() => setIsOpen(false)}>
-        <span className="brand-mark">11</span>
+        <span className="brand-mark">24</span>
         <span>
           <strong>理想の街への第一歩</strong>
           <small>住み続けられるまちづくりを</small>

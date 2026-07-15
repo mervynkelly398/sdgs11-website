@@ -1,28 +1,19 @@
 export const homeFeatureLinks = [
   {
-    label: "INTERVIEW",
-    title: "住民の声",
-    description: "学生や地域住民へのインタビューから、街で感じている課題や期待を紹介します。",
-    href: "#interviews",
-    linkText: "インタビューを見る",
-    tone: "voice",
-    icon: "voice"
-  },
-  {
-    label: "STATISTICS",
-    title: "地域のデータ",
-    description: "防災意識や住みやすさに関するアンケート結果を、グラフで分かりやすく確認できます。",
-    href: "#statistics",
-    linkText: "統計データを見る",
+    label: "RESEARCH / 01",
+    title: "調査から、まちの課題を読む",
+    description: "聞き取りと84人分のアンケートを通して、夜道、交通、避難への不安を整理しました。",
+    href: "#sdgs",
+    linkText: "調査ノートを読む",
     tone: "data",
     icon: "data"
   },
   {
-    label: "DISASTER PREVENTION",
-    title: "防災と避難所",
-    description: "災害時の行動や備えを確認し、現在地や住所から近くの避難所を探すことができます。",
+    label: "TOOL / 02",
+    title: "自分の避難先を、今のうちに確認する",
+    description: "京都市・大阪市・神戸市の避難所を、現在地、都市、対応災害から絞り込めます。",
     href: "/shelters",
-    linkText: "避難所を探す",
+    linkText: "避難所検索を開く",
     tone: "shelter",
     icon: "shelter"
   }

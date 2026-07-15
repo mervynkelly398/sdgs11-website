@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "理想の街への第一歩",
-  description: "SDGs 11をテーマに、持続可能な街づくりと近くの避難所を探すウェブサイトです。"
+  description: "京都・大阪・神戸の暮らしと防災を調べ、近くの避難所を確認できるSDGs 11学習プロジェクトです。"
 };
 
 export default function RootLayout({

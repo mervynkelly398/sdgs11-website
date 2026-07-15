@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from "react";
-import ContactForm from "../components/ContactForm";
 import HomeFeatureLinks from "../components/home/HomeFeatureLinks";
 import HomeHero from "../components/home/HomeHero";
 import HomeStats from "../components/home/HomeStats";
@@ -29,8 +28,8 @@ type StyleVars = CSSProperties & Record<`--${string}`, string>;
 
 const interviews = [
   {
-    name: "学生A",
-    role: "大学生",
+    name: "学生への聞き取り",
+    role: "大学生（匿名）",
     question: "あなたにとって理想の街とは何ですか？",
     answer:
       "交通が便利で、夜でも安全に歩ける街です。また、外国人にも分かりやすい案内があると安心できます。",
@@ -38,8 +37,8 @@ const interviews = [
     tone: "orange"
   },
   {
-    name: "地域住民B",
-    role: "地域住民",
+    name: "地域住民への聞き取り",
+    role: "地域住民（匿名）",
     question: "今の地域で改善してほしいことは何ですか？",
     answer:
       "災害時にどこへ避難すればよいか分かりにくいことです。避難所の場所をもっと簡単に調べられる仕組みが必要だと思います。",
@@ -47,8 +46,8 @@ const interviews = [
     tone: "green"
   },
   {
-    name: "専門家C",
-    role: "まちづくり関係者",
+    name: "地域活動者への聞き取り",
+    role: "まちづくり関係者（匿名）",
     question: "持続可能な街に必要なものは何ですか？",
     answer:
       "交通、福祉、防災、環境のバランスが大切です。住民が情報を共有し、地域活動に参加できる仕組みが重要です。",
@@ -441,28 +440,36 @@ export default function HomePage() {
       <HomeStats
         respondentTotal={respondentTotal}
         shelterCount={shelters.length}
-        cityElementCount={idealCityCards.length}
-        guideCount={guideCards.length}
+        cityCount={3}
+        shelterUnknownPercent={getPercent(shelterUnknown, shelterKnown + shelterUnknown)}
       />
 
       <section id="sdgs" className="page-section section-alt">
         <SectionHeading
-          eyebrow="目標11"
-          title="SDGs 11とは"
-          description="すべての人が安全で住みやすく、持続可能な都市や地域で暮らせることを目指す目標です。"
+          eyebrow="01 / 調査の出発点"
+          title="暮らしやすいまちを、四つの視点で見る"
+          description="SDGs 11を、身近な安全、包容性、持続可能性、防災という四つの視点に分けて調べました。"
         />
         <div className="feature-grid">
           {sdgsCards.map((card) => (
             <FeatureCard key={card.title} {...card} />
           ))}
         </div>
+        <div className="sdgs-elements">
+          <p>抽象的な目標を、学校、病院、公園、交通、エネルギー、避難所という日常の場所に置き換えて考えます。</p>
+          <div className="ideal-grid">
+            {idealCityCards.map((item) => (
+              <IdealCityCard item={item} key={item.title} />
+            ))}
+          </div>
+        </div>
       </section>
 
       <section id="interviews" className="page-section">
         <SectionHeading
-          eyebrow="声を集める"
-          title="インタビュー"
-          description="地域住民、学生、専門家の意見から、理想の街づくりに必要な視点を考えます。"
+          eyebrow="02 / 聞き取り"
+          title="立場が変わると、見える課題も変わる"
+          description="学生、地域住民、地域活動者への聞き取りから、日常の困りごとと必要な仕組みを整理しました。"
         />
         <div className="interview-grid">
           {interviews.map((interview, index) => (
@@ -473,9 +480,9 @@ export default function HomePage() {
 
       <section id="statistics" className="page-section statistics-section">
         <SectionHeading
-          eyebrow="アンケート結果"
-          title="統計データ"
-          description="地域の不安や防災意識を、グラフで分かりやすく表示します。"
+          eyebrow="03 / アンケート"
+          title="84人の回答から見えた、備えの空白"
+          description="暮らしやすさだけでなく、避難所の認知と防災用品の準備状況を並べて確認します。"
           icon={<ChartIcon />}
         />
         <div className="stat-summary-grid" aria-label="統計データの概要">
@@ -497,24 +504,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="ideal-city" className="page-section">
-        <SectionHeading
-          eyebrow="理想の街"
-          title="暮らしを支える要素"
-          description="学校、病院、公園、公共交通、再生可能エネルギー、避難所がつながる街を目指します。"
-        />
-        <div className="ideal-grid">
-          {idealCityCards.map((item) => (
-            <IdealCityCard item={item} key={item.title} />
-          ))}
-        </div>
-      </section>
-
       <section id="guide" className="page-section section-alt">
         <SectionHeading
-          eyebrow="基本行動"
-          title="防災ガイド"
-          description="災害ごとの行動を、すぐ確認できるようにまとめました。"
+          eyebrow="04 / 行動メモ"
+          title="災害別に、最初の行動を確認する"
+          description="地震、台風、洪水、火災が起きたとき、最初に確認したい行動を短くまとめました。"
         />
         <p className="guide-notice">災害が発生する前に、避難場所と連絡方法を確認しておきましょう。</p>
         <div className="guide-grid">
@@ -524,14 +518,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="contact" className="page-section">
-        <SectionHeading
-          eyebrow="ご意見"
-          title="お問い合わせ"
-          description="サイトや街づくりに関する意見を送信できます。"
-        />
-        <ContactForm />
-      </section>
     </main>
   );
 }

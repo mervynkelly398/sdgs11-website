@@ -1,32 +1,31 @@
 import Link from "next/link";
-import { ArrowRightIcon, MapPinIcon } from "../Icons";
+import { ArrowRightIcon, ChartIcon, MapPinIcon } from "../Icons";
 
 export default function HomeHero() {
   return (
     <section id="home" className="page-home">
       <div className="hero-content">
         <p className="hero-kicker">SDGs 11｜住み続けられるまちづくりを</p>
-        <h1 className="hero-title">暮らし続けたい街を、みんなで考える。</h1>
-        <p className="hero-subtitle">理想の街への第一歩</p>
+        <h1 className="hero-title">理想の街への第一歩</h1>
+        <p className="hero-subtitle">暮らし続けたい街を、みんなで考える。</p>
         <p className="hero-lead">
-          安全に移動できること。安心して暮らせること。
-          <br />
-          災害が起きても、地域で支え合えること。
-          <br />
-          インタビューや統計データ、避難所マップを通して、
-          <br />
-          私たちが暮らし続けたい街の姿を考えます。
+          京都・大阪・神戸を対象に、暮らしやすさと防災について調べました。
+          聞き取りとアンケートから見えた課題を読み、近くの避難所を地図で確認できます。
         </p>
         <div className="hero-actions">
-          <a className="button hero-primary-button" href="#interviews">
-            街の声を見る
-            <ArrowRightIcon className="button-icon" />
-          </a>
-          <Link className="button hero-secondary-button" href="/shelters">
+          <Link className="button hero-primary-button" href="/shelters">
             <MapPinIcon className="button-icon" />
             近くの避難所を探す
           </Link>
+          <a className="button hero-secondary-button" href="#statistics">
+            <ChartIcon className="button-icon" />
+            調査結果を読む
+          </a>
         </div>
+        <dl className="hero-scope" aria-label="調査概要">
+          <div><dt>対象</dt><dd>京都・大阪・神戸</dd></div>
+          <div><dt>テーマ</dt><dd>暮らし・防災・移動</dd></div>
+        </dl>
       </div>
 
       <figure className="hero-visual">
@@ -47,9 +46,8 @@ export default function HomeHero() {
           />
         </picture>
         <figcaption className="hero-image-card">
-          <strong>安全で、つながりのある街へ</strong>
-          <span>教育、医療、交通、防災。</span>
-          <span>暮らしを支える仕組みを考えます。</span>
+          <span>01 / FIELD</span>
+          <strong>日常の風景から、まちの安全を考える。</strong>
         </figcaption>
         <p className="hero-photo-credit">
           写真：
@@ -67,6 +65,10 @@ export default function HomeHero() {
           ・トリミング）
         </p>
       </figure>
+      <a className="hero-scroll" href="#overview">
+        調査の概要へ
+        <ArrowRightIcon />
+      </a>
     </section>
   );
 }

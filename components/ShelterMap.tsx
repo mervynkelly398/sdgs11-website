@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import type { Shelter } from "../types/shelter";
 
 type ShelterWithDistance = Shelter & {
-  distance: number;
+  distance: number | null;
 };
 
 type ShelterMapProps = {
@@ -19,7 +19,8 @@ type ShelterMapProps = {
 const defaultCenter: [number, number] = [34.85, 135.55];
 const defaultZoom = 9;
 
-function formatDistance(distance: number) {
+function formatDistance(distance: number | null) {
+  if (distance === null) return "";
   if (distance < 1) return `${Math.round(distance * 1000)}m`;
   return `${distance.toFixed(1)}km`;
 }
@@ -94,7 +95,7 @@ export default function ShelterMap({
           <p><strong>${shelter.city}</strong>｜${shelter.type}</p>
           <h3>${shelter.name}</h3>
           <p>${shelter.address}</p>
-          <p>${originLabel} ${formatDistance(shelter.distance)}</p>
+          ${shelter.distance === null ? "" : `<p>${originLabel} ${formatDistance(shelter.distance)}</p>`}
           <p>対応災害：${shelter.disasterTypes.join("・")}</p>
         </div>
       `);
