@@ -25,14 +25,14 @@ function formatDistance(distance: number | null) {
   return `${distance.toFixed(1)}km`;
 }
 
-function getShelterIcon(type: Shelter["type"]) {
+function getShelterIcon(type: Shelter["type"], isSelected: boolean) {
   const isEmergencyPlace = type === "指定緊急避難場所";
 
   return L.divIcon({
-    className: `shelter-map-marker ${isEmergencyPlace ? "is-emergency-place" : "is-shelter"}`,
+    className: `shelter-map-marker ${isEmergencyPlace ? "is-emergency-place" : "is-shelter"}${isSelected ? " is-selected" : ""}`,
     html: `<span><b>${isEmergencyPlace ? "緊" : "所"}</b></span>`,
-    iconSize: [34, 34],
-    iconAnchor: [17, 34],
+    iconSize: isSelected ? [48, 48] : [32, 32],
+    iconAnchor: isSelected ? [24, 48] : [16, 32],
     popupAnchor: [0, -31]
   });
 }
@@ -87,7 +87,7 @@ export default function ShelterMap({
 
     shelters.forEach((shelter) => {
       const marker = L.marker([shelter.lat, shelter.lng], {
-        icon: getShelterIcon(shelter.type)
+        icon: getShelterIcon(shelter.type, selectedShelterId === shelter.id)
       });
 
       marker.bindPopup(`
@@ -102,9 +102,6 @@ export default function ShelterMap({
       marker.on("click", () => onSelect(shelter.id));
       marker.addTo(markerLayer);
 
-      if (selectedShelterId === shelter.id) {
-        marker.openPopup();
-      }
     });
 
     if (shelters.length > 0 && !userPosition) {
@@ -147,9 +144,9 @@ export default function ShelterMap({
   return (
     <div className="map-column">
       <div ref={mapElementRef} className="shelter-map" aria-label="避難所の地図" />
-      <div className="map-tools">
-        <span>{shelters.length}件表示中</span>
-        <span>{userPosition ? "現在地から近い順で表示" : "都市・名前順で表示"}</span>
+      <div className="map-tools" aria-label="地図の凡例">
+        <span><i className="legend-marker is-emergency" />指定緊急避難場所</span>
+        <span><i className="legend-marker is-shelter" />指定避難所</span>
       </div>
     </div>
   );

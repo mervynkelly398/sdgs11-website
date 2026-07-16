@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowRightIcon, ChartIcon, MapPinIcon } from "../Icons";
+import { ChartIcon, MapPinIcon } from "../Icons";
 
 export default function HomeHero() {
   return (
     <section id="home" className="page-home">
       <div className="hero-content">
         <p className="hero-kicker">SDGs 11｜住み続けられるまちづくりを</p>
-        <h1 className="hero-title">理想の街への第一歩</h1>
+        <h1 className="hero-title">理想の街への<br />第一歩</h1>
         <p className="hero-subtitle">暮らし続けたい街を、みんなで考える。</p>
         <p className="hero-lead">
           京都・大阪・神戸を対象に、暮らしやすさと防災について調べました。
@@ -22,10 +22,6 @@ export default function HomeHero() {
             調査結果を読む
           </a>
         </div>
-        <dl className="hero-scope" aria-label="調査概要">
-          <div><dt>対象</dt><dd>京都・大阪・神戸</dd></div>
-          <div><dt>テーマ</dt><dd>暮らし・防災・移動</dd></div>
-        </dl>
       </div>
 
       <figure className="hero-visual">
@@ -65,10 +61,7 @@ export default function HomeHero() {
           ・トリミング）
         </p>
       </figure>
-      <a className="hero-scroll" href="#overview">
-        調査の概要へ
-        <ArrowRightIcon />
-      </a>
+      <p className="hero-city-label" aria-hidden="true">KYOTO / OSAKA / KOBE</p>
     </section>
   );
 }

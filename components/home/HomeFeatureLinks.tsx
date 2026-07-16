@@ -18,7 +18,6 @@ export default function HomeFeatureLinks() {
       <div className="home-gateway-grid">
         {homeFeatureLinks.map((item) => (
           <Link className={`home-gateway-card tone-${item.tone}`} href={item.href} key={item.title}>
-            <span className="gateway-label">{item.label}</span>
             <span className="gateway-icon" aria-hidden="true">
               {icons[item.icon]}
             </span>
@@ -29,6 +28,13 @@ export default function HomeFeatureLinks() {
                 {item.linkText}
                 <ArrowRightIcon />
               </span>
+            </span>
+            <span className="gateway-illustration" aria-hidden="true">
+              {item.icon === "data" ? (
+                <span className="gateway-chart"><i /><i /><i /><i /><i /><i /></span>
+              ) : (
+                <span className="gateway-mini-map"><i>京都</i><i>神戸</i><i>大阪</i></span>
+              )}
             </span>
           </Link>
         ))}

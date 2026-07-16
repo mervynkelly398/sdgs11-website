@@ -9,19 +9,22 @@ export default function SheltersPage() {
   return (
     <main className="page-section page-shelters">
       <div className="section-heading shelter-heading">
-        <p className="eyebrow">避難所検索</p>
-        <h1>自分の避難先を、平常時に決めておく。</h1>
-        <p>
-          施設名や住所で検索するか、現在地を使って近くの避難所を確認できます。
-          対応する災害を確かめ、家族と共有しておきましょう。
-        </p>
+        <div>
+          <h1>避難所検索</h1>
+          <h2>自分の避難先を、平常時に決めておく。</h2>
+          <p>施設名や住所で検索するか、現在地を使って近くの避難所を確認できます。</p>
+        </div>
+        <div className="shelter-data-count" aria-label={`${shelters.length}件の避難所データ`}>
+          <strong>{shelters.length}</strong>
+          <span>避難所データ</span>
+        </div>
       </div>
+
+      <ShelterFinder shelters={shelters as Shelter[]} />
 
       <div className="notice" role="note">
         現在表示している避難所情報は、授業発表用に整備したデモデータです。実際の災害時には、必ず自治体や公的機関が発表する最新情報を確認してください。
       </div>
-
-      <ShelterFinder shelters={shelters as Shelter[]} />
 
       <section className="data-source-section" aria-labelledby="data-source-title">
         <p className="eyebrow">公式データ</p>

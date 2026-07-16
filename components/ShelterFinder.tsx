@@ -94,7 +94,11 @@ export default function ShelterFinder({ shelters }: { shelters: Shelter[] }) {
     return rows.sort((a, b) => a.city === b.city ? a.name.localeCompare(b.name, "ja") : a.city.localeCompare(b.city, "ja"));
   }, [activeCity, activeDisaster, activeDistance, activeType, favoriteIds, favoriteOnly, searchQuery, shelters, userPosition]);
 
-  const selectedShelter = visibleShelters.find((shelter) => shelter.id === selectedShelterId) ?? visibleShelters[0] ?? null;
+  const selectedShelter = selectedShelterId
+    ? visibleShelters.find((shelter) => shelter.id === selectedShelterId) ?? null
+    : userPosition
+      ? visibleShelters[0] ?? null
+      : null;
   const displayedListShelters = visibleShelters.slice(0, visibleListCount);
   const originLabel = "現在地から";
 
@@ -159,77 +163,62 @@ export default function ShelterFinder({ shelters }: { shelters: Shelter[] }) {
     ? userPosition
       ? `${selectedShelter.name}を選択中。現在地から${formatDistance(selectedShelter.distance)}です。`
       : `${selectedShelter.name}を選択中。距離を表示するには現在地を使用してください。`
-    : "表示できる避難所がありません。";
+    : visibleShelters.length > 0
+      ? "地図のマーカーまたは一覧から避難所を選択できます。"
+      : "表示できる避難所がありません。";
 
   return (
     <>
-      <section className="finder-start" aria-label="避難所を検索">
-        <div className="finder-search-field">
-          <label htmlFor="shelter-search">施設名・住所から探す</label>
-          <input
-            id="shelter-search"
-            type="search"
-            value={searchQuery}
-            placeholder="例：京都市役所、中京区"
-            onChange={(event) => {
-              setSearchQuery(event.target.value);
-              setVisibleListCount(LIST_PAGE_SIZE);
-            }}
-          />
-        </div>
-        <span className="finder-start-divider">または</span>
-        <button className="button primary finder-location-button" type="button" onClick={requestCurrentPosition} disabled={isLocating}>
-          {isLocating ? "現在地を確認中" : userPosition ? "現在地を更新" : "現在地から探す"}
-        </button>
-        <p className="error-message" role="alert" aria-live="polite">{geoError}</p>
-      </section>
-
       <section className="finder-shell" aria-label="避難所検索ツール">
         <aside className="finder-panel">
-          <div className="status-box">
-            <p className="panel-label">検索結果</p>
-            <h3>{userPosition ? "現在地に近い順" : "条件から探す"}</h3>
-            <p>{visibleShelters.length}件を表示しています。</p>
+          <div className="finder-search-field">
+            <label htmlFor="shelter-search">施設名・住所から探す</label>
+            <span className="finder-search-input">
+              <input
+                id="shelter-search"
+                type="search"
+                value={searchQuery}
+                placeholder="例：京都市役所、中京区"
+                onChange={(event) => {
+                  setSearchQuery(event.target.value);
+                  setVisibleListCount(LIST_PAGE_SIZE);
+                }}
+              />
+            </span>
+            <button className="button primary finder-location-button" type="button" onClick={requestCurrentPosition} disabled={isLocating}>
+              <span aria-hidden="true">◎</span>
+              {isLocating ? "現在地を確認中" : userPosition ? "現在地を更新" : "現在地から探す"}
+            </button>
+            <p className="error-message" role="alert" aria-live="polite">{geoError}</p>
           </div>
 
-          <div className="control-group">
-            <label htmlFor="city-filter">都市</label>
-            <select id="city-filter" value={activeCity} onChange={(event) => { setActiveCity(event.target.value); setVisibleListCount(LIST_PAGE_SIZE); }}>
-              <option value="all">すべての都市</option>
-              <option value="京都市">京都市</option>
-              <option value="大阪市">大阪市</option>
-              <option value="神戸市">神戸市</option>
-            </select>
+          <div className="control-group finder-segment-group">
+            <span>エリアを選択</span>
+            <div className="segment-row" role="group" aria-label="都市">
+              {[["all", "すべて"], ["京都市", "京都市"], ["大阪市", "大阪市"], ["神戸市", "神戸市"]].map(([value, label]) => (
+                <button className={activeCity === value ? "is-selected" : ""} key={value} type="button" onClick={() => { setActiveCity(value); setVisibleListCount(LIST_PAGE_SIZE); }}>
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="control-group">
-            <label htmlFor="type-filter">施設の種類</label>
-            <select id="type-filter" value={activeType} onChange={(event) => { setActiveType(event.target.value); setVisibleListCount(LIST_PAGE_SIZE); }}>
-              <option value="all">すべての種類</option>
-              <option value="指定緊急避難場所">指定緊急避難場所</option>
-              <option value="指定避難所">指定避難所</option>
-            </select>
+          <div className="control-group finder-type-group">
+            <span>施設の種類</span>
+            <div className="type-button-row" role="group" aria-label="施設の種類">
+              <button className={activeType === "指定緊急避難場所" ? "is-selected" : ""} type="button" onClick={() => { setActiveType(activeType === "指定緊急避難場所" ? "all" : "指定緊急避難場所"); setVisibleListCount(LIST_PAGE_SIZE); }}>
+                <i aria-hidden="true">走</i>指定緊急避難場所
+              </button>
+              <button className={activeType === "指定避難所" ? "is-selected" : ""} type="button" onClick={() => { setActiveType(activeType === "指定避難所" ? "all" : "指定避難所"); setVisibleListCount(LIST_PAGE_SIZE); }}>
+                <i aria-hidden="true">舎</i>指定避難所
+              </button>
+            </div>
           </div>
 
-          <div className="control-group">
-            <label htmlFor="distance-filter">現在地からの範囲</label>
-            <select id="distance-filter" value={activeDistance} disabled={!userPosition} onChange={(event) => { setActiveDistance(event.target.value); setVisibleListCount(LIST_PAGE_SIZE); }}>
-              <option value="all">{userPosition ? "距離を指定しない" : "現在地を使用してください"}</option>
-              <option value="1">1km以内</option>
-              <option value="3">3km以内</option>
-              <option value="5">5km以内</option>
-            </select>
-          </div>
-
-          <label className="saved-only-toggle">
-            <input type="checkbox" checked={favoriteOnly} onChange={(event) => setFavoriteOnly(event.target.checked)} />
-            保存した避難所だけ表示
-          </label>
-
-          <div className="control-group control-group-wide">
-            <span>対応災害</span>
+          <div className="control-group finder-disaster-group">
+            <span>災害の種類</span>
             <div className="chip-row">
-              {disasters.map((disaster) => (
+              {["洪水", "地震", "津波", "大規模な火事"].map((disaster) => (
                 <button className={`chip${activeDisaster === disaster ? " is-selected" : ""}`} key={disaster} type="button" onClick={() => { setActiveDisaster(disaster); setVisibleListCount(LIST_PAGE_SIZE); }}>
                   {disaster}
                 </button>
@@ -237,23 +226,59 @@ export default function ShelterFinder({ shelters }: { shelters: Shelter[] }) {
             </div>
           </div>
 
-          <div className="nearest-box">
-            <p className="panel-label">選択中</p>
-            <h3>{selectedShelter?.name ?? "候補なし"}</h3>
-            <p>{selectedShelter ? userPosition ? `現在地から ${formatDistance(selectedShelter.distance)}` : selectedShelter.city : "条件を変更してください。"}</p>
-          </div>
+          <details className="finder-more-filters">
+            <summary>その他の条件</summary>
+            <div className="control-group">
+              <label htmlFor="distance-filter">現在地からの範囲</label>
+              <select id="distance-filter" value={activeDistance} disabled={!userPosition} onChange={(event) => { setActiveDistance(event.target.value); setVisibleListCount(LIST_PAGE_SIZE); }}>
+                <option value="all">{userPosition ? "距離を指定しない" : "現在地を使用してください"}</option>
+                <option value="1">1km以内</option>
+                <option value="3">3km以内</option>
+                <option value="5">5km以内</option>
+              </select>
+            </div>
+            <div className="chip-row finder-extra-disasters">
+              {disasters.filter((item) => !["洪水", "地震", "津波", "大規模な火事"].includes(item)).map((disaster) => (
+                <button className={`chip${activeDisaster === disaster ? " is-selected" : ""}`} key={disaster} type="button" onClick={() => { setActiveDisaster(disaster); setVisibleListCount(LIST_PAGE_SIZE); }}>
+                  {disaster}
+                </button>
+              ))}
+            </div>
+            <label className="saved-only-toggle">
+              <input type="checkbox" checked={favoriteOnly} onChange={(event) => setFavoriteOnly(event.target.checked)} />
+              保存した避難所だけ表示
+            </label>
+          </details>
 
-          <div className="finder-quick-actions">
-            <button className="text-button" disabled={!selectedShelter} type="button" onClick={() => selectedShelter && toggleFavorite(selectedShelter.id)}>
-              {selectedShelter && favoriteIds.includes(selectedShelter.id) ? "★ この避難所を保存済み" : "☆ この避難所を保存"}
-            </button>
-            <button className="text-button" disabled={!selectedShelter} type="button" onClick={() => void shareSelectedShelter()}>この避難所を共有</button>
-            <button className="text-button" disabled={!selectedShelter} type="button" onClick={() => window.print()}>家族用メモを印刷</button>
+          <div className="finder-result-count">
+            <span>検索結果</span>
+            <strong>{visibleShelters.length}<small>件</small></strong>
           </div>
-          <p className="form-message" aria-live="polite">{actionMessage}</p>
         </aside>
 
-        <ShelterMap originLabel={originLabel} selectedShelterId={selectedShelter?.id ?? null} shelters={visibleShelters} userPosition={userPosition} onSelect={setSelectedShelterId} />
+        <div className="finder-map-stage">
+          <ShelterMap originLabel={originLabel} selectedShelterId={selectedShelter?.id ?? null} shelters={visibleShelters} userPosition={userPosition} onSelect={setSelectedShelterId} />
+          {selectedShelter ? (
+            <article className="selected-shelter-overlay" aria-label="選択中の避難所">
+              <div className="selected-shelter-copy">
+                <p><strong>{selectedShelter.city}</strong><i />{selectedShelter.type}</p>
+                <h3>{selectedShelter.name}</h3>
+                <span>⌖&nbsp; {selectedShelter.address.replace(/^.*?[市府県]/, "")}</span>
+                <span>{originLabel} <b>{selectedShelter.distance === null ? "--" : formatDistance(selectedShelter.distance)}</b></span>
+              </div>
+              <div className="selected-shelter-tags" aria-label="対応災害">
+                {selectedShelter.disasterTypes.slice(0, 3).map((type) => <span key={type}>{type}</span>)}
+              </div>
+              <div className="selected-shelter-actions">
+                <button className="button route" type="button" onClick={() => openRoute(selectedShelter)}>♙&nbsp; 徒歩ルートを確認</button>
+                <button className="overlay-icon-button" aria-label={favoriteIds.includes(selectedShelter.id) ? "保存から外す" : "この避難所を保存"} aria-pressed={favoriteIds.includes(selectedShelter.id)} type="button" onClick={() => toggleFavorite(selectedShelter.id)}>{favoriteIds.includes(selectedShelter.id) ? "★" : "☆"}</button>
+                <button className="overlay-icon-button" aria-label="この避難所を共有" type="button" onClick={() => void shareSelectedShelter()}>↗</button>
+                <button className="overlay-print-button" type="button" onClick={() => window.print()}>家族用メモを印刷</button>
+              </div>
+              <p className="form-message" aria-live="polite">{actionMessage}</p>
+            </article>
+          ) : null}
+        </div>
       </section>
 
       <section className="shelter-results" aria-labelledby="shelter-list-title">

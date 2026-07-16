@@ -9,9 +9,10 @@ export default function HomeStats({ respondentTotal, shelterCount, cityCount, sh
   const stats = [
     { value: respondentTotal, unit: "人", label: "アンケート回答" },
     { value: shelterCount, unit: "件", label: "避難所データ" },
-    { value: cityCount, unit: "都市", label: "対象エリア" },
-    { value: shelterUnknownPercent, unit: "%", label: "避難所を知らない回答者" }
+    { value: cityCount, unit: "都市", label: "対象エリア" }
   ];
+
+  void shelterUnknownPercent;
 
   return (
     <section className="home-stats-strip" aria-label="サイト内データの概要">

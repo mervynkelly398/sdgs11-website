@@ -436,13 +436,13 @@ export default function HomePage() {
   return (
     <main>
       <HomeHero />
-      <HomeFeatureLinks />
       <HomeStats
         respondentTotal={respondentTotal}
         shelterCount={shelters.length}
         cityCount={3}
         shelterUnknownPercent={getPercent(shelterUnknown, shelterKnown + shelterUnknown)}
       />
+      <HomeFeatureLinks />
 
       <section id="sdgs" className="page-section section-alt">
         <SectionHeading
